@@ -1,5 +1,6 @@
 package com.eventia.service;
 
+import com.eventia.exception.DuplicateTitleException;
 import com.eventia.exception.EventNotFoundException;
 import com.eventia.repository.InMemoryEventRepository;
 import com.eventia.web.dto.CreateEventRequest;
@@ -31,6 +32,9 @@ public class EventService {
     }
 
     public EventDto create(CreateEventRequest request) {
+        if (repository.existsByTitle(request.title())) {
+            throw new DuplicateTitleException(request.title());
+        }
         return repository.save(request.title(), request.capacity(), request.startsAt());
     }
 

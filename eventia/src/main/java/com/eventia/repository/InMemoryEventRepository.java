@@ -32,6 +32,15 @@ public class InMemoryEventRepository {
         return Optional.empty();
     }
 
+    public boolean existsByTitle(String title) {
+        for (EventDto event : events) {
+            if (event.title().equalsIgnoreCase(title)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public EventDto save(String title, int capacity, LocalDateTime startsAt) {
         EventDto created = new EventDto(nextId++, title, capacity, startsAt);
         events.add(created);

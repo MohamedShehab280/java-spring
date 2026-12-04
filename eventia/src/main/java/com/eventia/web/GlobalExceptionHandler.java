@@ -1,5 +1,6 @@
 package com.eventia.web;
 
+import com.eventia.exception.DuplicateTitleException;
 import com.eventia.exception.EventNotFoundException;
 import com.eventia.web.dto.ErrorResponse;
 import org.springframework.http.HttpStatus;
@@ -21,6 +22,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EventNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(EventNotFoundException e) {
         return build(HttpStatus.NOT_FOUND, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(DuplicateTitleException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicate(DuplicateTitleException e) {
+        return build(HttpStatus.CONFLICT, e.getMessage(), null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
