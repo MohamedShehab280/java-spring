@@ -38,6 +38,14 @@ public class EventService {
         return repository.save(request.title(), request.capacity(), request.startsAt());
     }
 
+    public EventDto update(Long id, CreateEventRequest request) {
+        EventDto current = findById(id);
+        if (!current.title().equalsIgnoreCase(request.title()) && repository.existsByTitle(request.title())) {
+            throw new DuplicateTitleException(request.title());
+        }
+        return repository.update(id, request.title(), request.capacity(), request.startsAt());
+    }
+
     public void delete(Long id) {
         boolean deleted = repository.deleteById(id);
         if (!deleted) {
