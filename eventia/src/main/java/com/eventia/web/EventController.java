@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/events")
@@ -35,12 +34,8 @@ public class EventController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EventDto> findById(@PathVariable Long id) {
-        Optional<EventDto> event = service.findById(id);
-        if (event.isPresent()) {
-            return ResponseEntity.ok(event.get());
-        }
-        return ResponseEntity.notFound().build();
+    public EventDto findById(@PathVariable Long id) {
+        return service.findById(id);
     }
 
     @PostMapping

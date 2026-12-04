@@ -1,5 +1,6 @@
 package com.eventia.service;
 
+import com.eventia.exception.EventNotFoundException;
 import com.eventia.repository.InMemoryEventRepository;
 import com.eventia.web.dto.CreateEventRequest;
 import com.eventia.web.dto.EventDto;
@@ -21,8 +22,12 @@ public class EventService {
         return repository.findAll();
     }
 
-    public Optional<EventDto> findById(Long id) {
-        return repository.findById(id);
+    public EventDto findById(Long id) {
+        Optional<EventDto> event = repository.findById(id);
+        if (event.isEmpty()) {
+            throw new EventNotFoundException(id);
+        }
+        return event.get();
     }
 
     public EventDto create(CreateEventRequest request) {
