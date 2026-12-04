@@ -18,7 +18,7 @@ public record CreateEventRequest(
         @NotNull(message = "capacity is required")
         @Min(value = 1, message = "capacity must be at least 1")
         @Max(value = 1000, message = "capacity must be at most 1000")
-        int capacity,
+        Integer capacity,
 
         @NotNull(message = "startsAt is required")
         @Future(message = "startsAt must be in the future")
