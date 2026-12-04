@@ -47,6 +47,16 @@ public class InMemoryEventRepository {
         return created;
     }
 
+    public EventDto update(Long id, String title, int capacity, LocalDateTime startsAt) {
+        EventDto updated = new EventDto(id, title, capacity, startsAt);
+        for (int i = 0; i < events.size(); i++) {
+            if (events.get(i).id().equals(id)) {
+                events.set(i, updated);
+            }
+        }
+        return updated;
+    }
+
     public boolean deleteById(Long id) {
         for (EventDto event : events) {
             if (event.id().equals(id)) {
