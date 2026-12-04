@@ -8,14 +8,19 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(EventNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(EventNotFoundException e) {
+        return build(HttpStatus.NOT_FOUND, e.getMessage(), null);
+    }
+
+    private ResponseEntity<ErrorResponse> build(HttpStatus status, String message, Map<String, String> fields) {
         ErrorResponse body = new ErrorResponse(
-                404, "Not Found", e.getMessage(), null, LocalDateTime.now());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+                status.value(), status.getReasonPhrase(), message, fields, LocalDateTime.now());
+        return ResponseEntity.status(status).body(body);
     }
 }
