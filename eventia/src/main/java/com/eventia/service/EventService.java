@@ -35,6 +35,9 @@ public class EventService {
     }
 
     public void delete(Long id) {
-        repository.deleteById(id);
+        boolean deleted = repository.deleteById(id);
+        if (!deleted) {
+            throw new EventNotFoundException(id);
+        }
     }
 }
