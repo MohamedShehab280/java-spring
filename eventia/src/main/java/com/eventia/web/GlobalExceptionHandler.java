@@ -52,8 +52,8 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "'" + e.getValue() + "' is not a valid " + e.getName(), null);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleEverythingElse(Exception e) {
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ErrorResponse> handleEverythingElse(RuntimeException e) {
         log.error("Unexpected error", e);
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "something went wrong on our side", null);
     }
