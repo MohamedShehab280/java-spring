@@ -3,6 +3,7 @@ package com.eventia.web;
 import com.eventia.service.EventService;
 import com.eventia.web.dto.CreateEventRequest;
 import com.eventia.web.dto.EventDto;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -43,7 +44,7 @@ public class EventController {
     }
 
     @PostMapping
-    public ResponseEntity<EventDto> create(@RequestBody CreateEventRequest request) {
+    public ResponseEntity<EventDto> create(@Valid @RequestBody CreateEventRequest request) {
         EventDto created = service.create(request);
         return ResponseEntity
                 .created(URI.create("/api/events/" + created.id()))
