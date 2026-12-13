@@ -6,6 +6,7 @@
 
 | | |
 | --- | --- |
+| 🎬 **الفيديو** | https://youtu.be/dDMm9oPT-Io |
 | 📑 **السلايدز** | [`slides/`](slides) · [PDF](slides/Week%206%20-%20Slides.pdf) · [PowerPoint](slides/Week%206%20-%20Slides.pptx) |
 | 📺 كل السكاشن | https://youtube.com/playlist?list=PLKZwdaKB-7u0 |
 
