@@ -26,11 +26,6 @@
 
 > hint: `countByCourseId(courseId)`.
 
-## Bonus
-
-- `GET /api/students/{id}/completed`: الكورسات اللي خلصها (100).
-- متوسط الـ progress في الكورس.
-
 **عام لكل الـ entities:**
 - CRUD كامل (GET all, GET by id, POST, PUT, DELETE) إلا لو مكتوب غير كده فوق.
 - POST يرجع 201، و DELETE يرجع 204، و id مش موجود يرجع 404.

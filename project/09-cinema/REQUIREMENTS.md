@@ -28,11 +28,6 @@
 
 > hint: عدد التذاكر = `countByShowtimeId(showtimeId)`.
 
-## Bonus
-
-- امنع حفلتين في نفس القاعة لو بيتداخلوا (بمدة الفيلم)، مش نفس المعاد بس.
-- `GET /api/showtimes?day=...`: حفلات يوم معيّن.
-
 **عام لكل الـ entities:**
 - CRUD كامل (GET all, GET by id, POST, PUT, DELETE) إلا لو مكتوب غير كده فوق.
 - POST يرجع 201، و DELETE يرجع 204، و id مش موجود يرجع 404.

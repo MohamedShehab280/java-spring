@@ -26,11 +26,6 @@
 
 > hint: عدد النسخ اللي برّه = `countByBookIdAndReturnedFalse(bookId)`.
 
-## Bonus
-
-- `GET /api/loans?late=true`: اللي معاد رجوعه عدّى ولسه مرجعش.
-- رجّع في الكتاب عدد النسخ المتاحة دلوقتي.
-
 **عام لكل الـ entities:**
 - CRUD كامل (GET all, GET by id, POST, PUT, DELETE) إلا لو مكتوب غير كده فوق.
 - POST يرجع 201، و DELETE يرجع 204، و id مش موجود يرجع 404.

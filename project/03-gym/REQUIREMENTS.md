@@ -25,11 +25,6 @@
 
 > hint: `startsOn.plusMonths(plan.getMonths())`.
 
-## Bonus
-
-- `GET /api/members/{id}/active`: مشترك ولا لأ، وباقي كام يوم.
-- `GET /api/subscriptions?expiring=7`: الاشتراكات اللي هتخلص خلال أسبوع.
-
 **عام لكل الـ entities:**
 - CRUD كامل (GET all, GET by id, POST, PUT, DELETE) إلا لو مكتوب غير كده فوق.
 - POST يرجع 201، و DELETE يرجع 204، و id مش موجود يرجع 404.

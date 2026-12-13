@@ -26,11 +26,6 @@
 
 > hint: الحالات بالترتيب في array، وقارن مكان القديمة بالجديدة.
 
-## Bonus
-
-- لو الصنف موجود في الطلب أصلًا، زوّد الكمية بدل صف جديد.
-- `GET /api/menu-items?available=true`.
-
 **عام لكل الـ entities:**
 - CRUD كامل (GET all, GET by id, POST, PUT, DELETE) إلا لو مكتوب غير كده فوق.
 - POST يرجع 201، و DELETE يرجع 204، و id مش موجود يرجع 404.

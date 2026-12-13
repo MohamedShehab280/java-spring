@@ -26,11 +26,6 @@
 
 > hint: قارن السعر الجديد بالقديم في الـ service قبل الـ save.
 
-## Bonus
-
-- `GET /api/products/low-stock?below=10`.
-- `GET /api/suppliers/{id}/value`: قيمة البضاعة اللي من المورد ده.
-
 **عام لكل الـ entities:**
 - CRUD كامل (GET all, GET by id, POST, PUT, DELETE) إلا لو مكتوب غير كده فوق.
 - POST يرجع 201، و DELETE يرجع 204، و id مش موجود يرجع 404.
