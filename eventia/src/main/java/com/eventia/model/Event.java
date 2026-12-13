@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
@@ -22,13 +24,18 @@ public class Event {
 
     private LocalDateTime startsAt;
 
+    @ManyToOne
+    @JoinColumn(name = "venue_id")
+    private Venue venue;
+
     protected Event() {
     }
 
-    public Event(String title, int capacity, LocalDateTime startsAt) {
+    public Event(String title, int capacity, LocalDateTime startsAt, Venue venue) {
         this.title = title;
         this.capacity = capacity;
         this.startsAt = startsAt;
+        this.venue = venue;
     }
 
     public Long getId() {
@@ -57,5 +64,13 @@ public class Event {
 
     public void setStartsAt(LocalDateTime startsAt) {
         this.startsAt = startsAt;
+    }
+
+    public Venue getVenue() {
+        return venue;
+    }
+
+    public void setVenue(Venue venue) {
+        this.venue = venue;
     }
 }

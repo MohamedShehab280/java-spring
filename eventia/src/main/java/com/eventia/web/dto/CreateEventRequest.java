@@ -22,6 +22,9 @@ public record CreateEventRequest(
 
         @NotNull(message = "startsAt is required")
         @Future(message = "startsAt must be in the future")
-        LocalDateTime startsAt
+        LocalDateTime startsAt,
+
+        @NotNull(message = "venueId is required")
+        Long venueId
 ) {
 }

@@ -2,8 +2,11 @@ package com.eventia.service;
 
 import com.eventia.exception.DuplicateTitleException;
 import com.eventia.exception.EventNotFoundException;
+import com.eventia.exception.VenueNotFoundException;
 import com.eventia.model.Event;
+import com.eventia.model.Venue;
 import com.eventia.repository.EventRepository;
+import com.eventia.repository.VenueRepository;
 import com.eventia.web.dto.CreateEventRequest;
 import com.eventia.web.dto.EventDto;
 import org.springframework.stereotype.Service;
@@ -16,9 +19,11 @@ import java.util.Optional;
 public class EventService {
 
     private final EventRepository repository;
+    private final VenueRepository venueRepository;
 
-    public EventService(EventRepository repository) {
+    public EventService(EventRepository repository, VenueRepository venueRepository) {
         this.repository = repository;
+        this.venueRepository = venueRepository;
     }
 
     public List<EventDto> findAll() {
@@ -37,7 +42,8 @@ public class EventService {
         if (repository.existsByTitleIgnoreCase(request.title())) {
             throw new DuplicateTitleException(request.title());
         }
-        Event event = new Event(request.title(), request.capacity(), request.startsAt());
+        Venue venue = getVenue(request.venueId());
+        Event event = new Event(request.title(), request.capacity(), request.startsAt(), venue);
         return toDto(repository.save(event));
     }
 
@@ -49,6 +55,7 @@ public class EventService {
         event.setTitle(request.title());
         event.setCapacity(request.capacity());
         event.setStartsAt(request.startsAt());
+        event.setVenue(getVenue(request.venueId()));
         return toDto(repository.save(event));
     }
 
@@ -67,7 +74,16 @@ public class EventService {
         return event.get();
     }
 
+    private Venue getVenue(Long id) {
+        Optional<Venue> venue = venueRepository.findById(id);
+        if (venue.isEmpty()) {
+            throw new VenueNotFoundException(id);
+        }
+        return venue.get();
+    }
+
     private EventDto toDto(Event event) {
-        return new EventDto(event.getId(), event.getTitle(), event.getCapacity(), event.getStartsAt());
+        return new EventDto(event.getId(), event.getTitle(), event.getCapacity(), event.getStartsAt(),
+                event.getVenue().getName());
     }
 }

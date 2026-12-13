@@ -6,6 +6,7 @@ public record EventDto(
         Long id,
         String title,
         int capacity,
-        LocalDateTime startsAt
+        LocalDateTime startsAt,
+        String venueName
 ) {
 }

@@ -2,6 +2,7 @@ package com.eventia.web;
 
 import com.eventia.exception.DuplicateTitleException;
 import com.eventia.exception.EventNotFoundException;
+import com.eventia.exception.VenueNotFoundException;
 import com.eventia.web.dto.ErrorResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +26,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(EventNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(EventNotFoundException e) {
+        return build(HttpStatus.NOT_FOUND, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(VenueNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleVenueNotFound(VenueNotFoundException e) {
         return build(HttpStatus.NOT_FOUND, e.getMessage(), null);
     }
 
