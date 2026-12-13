@@ -13,6 +13,10 @@
 | الأسبوع | الـ branch | الموضوع | الفيديو |
 | --- | --- | --- | --- |
 | ٢ | [`week-02`](../../tree/week-02) | اللوجز، وأول لمسة مع Spring context | [▶](https://youtu.be/D4eaNJkwoc0) |
+| ٣ | [`week-03`](../../tree/week-03) | توصيل الـ beans، ودورة حياتها | [▶](https://youtube.com/playlist?list=PLKZwdaKB-7u0) |
+| ٤ | [`week-04`](../../tree/week-04) | Spring Boot، و HTTP، و REST API بتلات طبقات | [▶](https://youtube.com/playlist?list=PLKZwdaKB-7u0) |
+| ٥ | [`week-05`](../../tree/week-05) | Validation، و Error Handling، و PUT، و Swagger | [▶](https://youtube.com/playlist?list=PLKZwdaKB-7u0) |
+| ٦ | [`week-06`](../../tree/week-06) | JPA، و Hibernate، و PostgreSQL، والعلاقات. ومعاه المشروع في `project/` | [▶](https://youtube.com/playlist?list=PLKZwdaKB-7u0) |
 
 > الأسابيع الجاية بتتضاف هنا أول بأول بعد كل سكشن.
 
